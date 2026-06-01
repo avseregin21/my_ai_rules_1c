@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Catalog xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" uuid="00000000-0000-0000-0000-000000000001">
+  <name>ТестСправочник</name>
+  <synonym>
+    <key>ru</key>
+    <value>Тестовый справочник для MCP</value>
+  </synonym>
+  <comment>Комментарий объекта уровня конфигурации</comment>
+  <attributes uuid="00000000-0000-0000-0000-000000000002">
+    <name>КодПоле</name>
+    <synonym>
+      <key>ru</key>
+      <value>Код поля</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>10</length>
+      </stringQualifiers>
+    </type>
+  </attributes>
+  <tabularSections uuid="00000000-0000-0000-0000-000000000003">
+    <name>СтрокиТЧ</name>
+    <synonym>
+      <key>ru</key>
+      <value>Строки табличной части</value>
+    </synonym>
+    <attributes uuid="00000000-0000-0000-0000-000000000004">
+      <name>Количество</name>
+      <synonym>
+        <key>ru</key>
+        <value>Количество</value>
+      </synonym>
+      <type>
+        <types>Number</types>
+        <numberQualifiers>
+          <precision>15</precision>
+          <scale>3</scale>
+        </numberQualifiers>
+      </type>
+    </attributes>
+  </tabularSections>
+</mdclass:Catalog>

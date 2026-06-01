@@ -1,0 +1,36 @@
+{
+  "version": "1.0",
+  "description": "Paths typically managed by the 1c-rules vendor install (comol/ai_rules_1c). Agent edits trigger protocol/on-vendor-file-change.md. AVS deploy does not overwrite these except USER-RULES.md per protocol/special-files.md.",
+  "pathPrefixes": [
+    ".cursor/rules/",
+    ".cursor/agents/",
+    ".cursor/skills/"
+  ],
+  "pathFiles": [
+    "AGENTS.md",
+    ".ai-rules.json",
+    "README.md",
+    "References.md"
+  ],
+  "pathPrefixesWithExclusions": [
+    {
+      "prefix": ".cursor/commands/",
+      "exclude": [
+        "after-updaterules.md",
+        "on-vendor-file-change.md",
+        "on-avs-change.md",
+        "installavs.md"
+      ],
+      "note": "AVS slash commands are deployed from my_ai_rules_1c/content/commands/"
+    }
+  ],
+  "optionalVendorPaths": [
+    ".cursor/mcp.json",
+    "openspec/config.yaml",
+    "openspec/project.md"
+  ],
+  "notes": [
+    "openspec/specs/ and openspec/changes/ are project-owned; vendor copies skip-if-exists.",
+    "AVS merge in .cursor/mcp.json touches only avs-1c-code-metadata-mcp and avs-1c-graph-metadata-mcp keys."
+  ]
+}

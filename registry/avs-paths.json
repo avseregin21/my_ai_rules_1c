@@ -1,0 +1,37 @@
+{
+  "version": "1.0",
+  "description": "Paths owned by the AVS layer (my_ai_rules_1c). Agent edits here trigger protocol/on-avs-change.md.",
+  "pathPrefixes": [
+    "protocol/",
+    "registry/",
+    "content/",
+    "tools/avs-1c-code-metadata-mcp/",
+    "tools/avs-1c-graph-metadata-mcp/",
+    "mcp-maintenance-rules/"
+  ],
+  "pathFiles": [
+    "AGENT-INSTALL.md",
+    "install.ps1",
+    "USER-RULES.md",
+    "content/mcp/cursor-mcp.avs-template.json",
+    "content/mcp/mcp.project.env.example"
+  ],
+  "deployTargets": {
+    "note": "After deploy into a 1C EDT project, the same relative paths apply at the project root (except protocol/, registry/, content/ which stay in the AVS repo only).",
+    "projectPrefixes": [
+      "tools/avs-1c-code-metadata-mcp/",
+      "tools/avs-1c-graph-metadata-mcp/",
+      "mcp-maintenance-rules/"
+    ],
+    "projectFiles": [
+      "USER-RULES.md",
+      "mcp.project.env"
+    ],
+    "projectCursorCommands": [
+      ".cursor/commands/after-updaterules.md",
+      ".cursor/commands/on-vendor-file-change.md",
+      ".cursor/commands/on-avs-change.md",
+      ".cursor/commands/installavs.md"
+    ]
+  }
+}

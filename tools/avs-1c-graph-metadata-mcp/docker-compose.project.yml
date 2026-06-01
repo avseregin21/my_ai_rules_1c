@@ -1,0 +1,29 @@
+# Run from repo root:
+#   docker compose -f tools/avs-1c-graph-metadata-mcp/docker-compose.project.yml --env-file mcp.project.env up -d --build
+
+services:
+  avs-1c-graph-metadata-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: avs-1c-graph-metadata-mcp:local
+    container_name: avs_graph_mcp_${PROJECT_ID}
+    ports:
+      - "${GRAPH_MCP_PORT}:${GRAPH_MCP_PORT}"
+    environment:
+      PROJECT_ID: ${PROJECT_ID}
+      SOURCE_ROOT: ${SOURCE_ROOT_MOUNT:-/data/src}
+      INDEX_PATH: /data/index
+      GIT_REPO_ROOT: ${GIT_REPO_ROOT_MOUNT:-/data/repo}
+      REINDEX_SNAPSHOT_COMMIT: ${REINDEX_SNAPSHOT_COMMIT:-}
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: ${GRAPH_MCP_PORT}
+    volumes:
+      - ${GIT_REPO_ROOT}:${GIT_REPO_ROOT_MOUNT:-/data/repo}:ro
+      - ${SOURCE_ROOT}:${SOURCE_ROOT_MOUNT:-/data/src}:ro
+      - mcp_graph_index:/data/index
+    restart: unless-stopped
+
+volumes:
+  mcp_graph_index:
+    name: ${GRAPH_INDEX_VOLUME}

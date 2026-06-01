@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "avs-1c-code-metadata-mcp": {
+      "url": "http://localhost:{{MCP_PORT}}/mcp",
+      "connection_id": "avs_code_metadata_{{MCP_CONNECTION_SUFFIX}}",
+      "description": "AVS: EDT src/ metadata and BSL FTS index (local Docker, port from mcp.project.env)"
+    },
+    "avs-1c-graph-metadata-mcp": {
+      "url": "http://localhost:{{GRAPH_MCP_PORT}}/mcp",
+      "connection_id": "avs_graph_metadata_{{MCP_CONNECTION_SUFFIX}}",
+      "description": "AVS: EDT src/ metadata graph (impact, dossier, SQLite)"
+    }
+  }
+}

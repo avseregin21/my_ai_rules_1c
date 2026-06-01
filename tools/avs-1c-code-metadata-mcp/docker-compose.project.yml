@@ -1,0 +1,32 @@
+# Template: run from repo root with mcp.project.env
+#   docker compose -f tools/avs-1c-code-metadata-mcp/docker-compose.project.yml --env-file mcp.project.env up -d --build
+
+services:
+  avs-1c-code-metadata-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: avs-1c-code-metadata-mcp:local
+    container_name: avs_mcp_${PROJECT_ID}
+    ports:
+      - "${MCP_PORT}:${MCP_PORT}"
+    environment:
+      PROJECT_ID: ${PROJECT_ID}
+      SOURCE_ROOT: ${SOURCE_ROOT_MOUNT:-/data/src}
+      INDEX_PATH: /data/index
+      GIT_REPO_ROOT: ${GIT_REPO_ROOT_MOUNT:-/data/repo}
+      REINDEX_SNAPSHOT_COMMIT: ${REINDEX_SNAPSHOT_COMMIT:-}
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: ${MCP_PORT}
+      OPENAI_API_BASE: ${OPENAI_API_BASE:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+    volumes:
+      - ${GIT_REPO_ROOT}:${GIT_REPO_ROOT_MOUNT:-/data/repo}:ro
+      - ${SOURCE_ROOT}:${SOURCE_ROOT_MOUNT:-/data/src}:ro
+      - mcp_index:/data/index
+    restart: unless-stopped
+
+volumes:
+  mcp_index:
+    name: ${INDEX_VOLUME}

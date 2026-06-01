@@ -1,0 +1,12 @@
+# Python / Docker build artifacts under tools/
+**/.local-index/
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+**/.mypy_cache/
+**/.venv/
+**/vectors/
+**/.env
+
+# Local maintainer overrides
+*.local.env
